@@ -2,9 +2,23 @@ import 'package:flutter/material.dart';
 import '../models/expense_model.dart';
 
 /// CategoryListWidget - Widget สำหรับแสดงรายการรายจ่ายตามหมวดหมู่
-/// แสดงข้อมูลสรุปของแต่ละหมวดหมู่พร้อมไอคอนและสี
+/// 
+/// Widget นี้แสดงรายการรายจ่ายแต่ละหมวดหมู่ในรูปแบบ List
+/// 
+/// Features:
+/// - แสดงรายการหมวดหมู่เรียงตามยอดเงิน (มากไปน้อย)
+/// - แสดงไอคอนและสีตามหมวดหมู่
+/// - แสดงยอดเงิน จำนวนรายการ และเปอร์เซ็นต์
+/// - แสดงแถบความคืบหน้าแสดงสัดส่วน
+/// - แสดงยอดรวมรายจ่ายทั้งหมด
+/// - ใช้สีและไอคอนตามที่กำหนดไว้ใน CategorySummary
+/// 
+/// Parameters:
+/// - categorySummaries: ข้อมูลสรุปรายจ่ายตามหมวดหมู่
 class CategoryListWidget extends StatelessWidget {
-  final List<CategorySummary> categorySummaries; // ข้อมูลสรุปรายจ่ายตามหมวดหมู่
+  /// ข้อมูลสรุปรายจ่ายตามหมวดหมู่
+  /// ประกอบด้วย category, totalAmount, transactionCount และ percentage
+  final List<CategorySummary> categorySummaries;
 
   const CategoryListWidget({
     Key? key,
@@ -13,35 +27,33 @@ class CategoryListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 4, // เงาของ Card
-      margin: const EdgeInsets.all(16), // ระยะห่างรอบๆ Card
-      child: Padding(
-        padding: const EdgeInsets.all(16), // ระยะห่างภายใน Card
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // จัดตำแหน่งชิดซ้าย
-          children: [
+    return Padding(
+      padding: const EdgeInsets.all(16), // ระยะห่างภายใน
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start, // จัดตำแหน่งชิดซ้าย
+        children: [
             // หัวข้อและจำนวนหมวดหมู่
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween, // แยกหัวข้อและจำนวนหมวดหมู่
               children: [
+                // หัวข้อหลักของรายการ
                 Text(
                   'Expense by Category',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.bold, // ตัวหนา
                   ),
                 ),
-                // แสดงจำนวนหมวดหมู่
+                // แสดงจำนวนหมวดหมู่ที่มีข้อมูล
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.purple.withOpacity(0.1), // สีพื้นหลัง
+                    color: Colors.purple.withOpacity(0.1), // พื้นหลังสีม่วงอ่อน
                     borderRadius: BorderRadius.circular(20), // มุมโค้ง
                   ),
                   child: Text(
                     '${categorySummaries.length} Categories',
                     style: TextStyle(
-                      color: Colors.purple[700],
+                      color: Colors.purple[700], // สีม่วงเข้ม
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
@@ -49,19 +61,29 @@ class CategoryListWidget extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 20), // ระยะห่าง
-            // สร้างรายการหมวดหมู่
+            const SizedBox(height: 20), // ระยะห่างระหว่างหัวข้อและรายการ
+            
+            // สร้างรายการหมวดหมู่แต่ละรายการ
+            // ใช้ spread operator เพื่อแยกรายการออกมา
             ...categorySummaries.map((category) => _buildCategoryItem(category)).toList(),
-            const SizedBox(height: 16), // ระยะห่าง
-            _buildTotalExpense(), // แสดงยอดรวม
+            
+            const SizedBox(height: 16), // ระยะห่างระหว่างรายการและยอดรวม
+            
+            // แสดงยอดรวมรายจ่ายทั้งหมด
+            _buildTotalExpense(),
           ],
         ),
-      ),
     );
   }
 
   /// สร้างรายการหมวดหมู่แต่ละรายการ
-  /// แสดงไอคอน, ชื่อ, จำนวนรายการ, ยอดเงิน และเปอร์เซ็นต์
+  /// 
+  /// แสดงข้อมูลครบถ้วนของแต่ละหมวดหมู่:
+  /// - ไอคอนและสีตามหมวดหมู่
+  /// - ชื่อหมวดหมู่
+  /// - จำนวนรายการ
+  /// - ยอดเงินและเปอร์เซ็นต์
+  /// - แถบความคืบหน้าแสดงสัดส่วน
   Widget _buildCategoryItem(CategorySummary category) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16), // ระยะห่างด้านล่าง
@@ -146,7 +168,9 @@ class CategoryListWidget extends StatelessWidget {
   }
 
   /// สร้างส่วนแสดงยอดรวมรายจ่าย
-  /// คิดยอดรวมจากทุกหมวดหมู่
+  /// 
+  /// แสดงยอดรวมรายจ่ายทั้งหมดจากทุกหมวดหมู่
+  /// พร้อมไอคอนกระเป๋าเงินเพื่อความสวยงาม
   Widget _buildTotalExpense() {
     final totalExpense = categorySummaries.fold(0.0, (sum, category) => sum + category.totalAmount);
     
