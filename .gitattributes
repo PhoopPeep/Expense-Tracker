@@ -1,0 +1,10 @@
+'.metadata' -text
+'lib/main.dart' -text
+'linux/flutter/generated_plugin_registrant.cc' -text
+'linux/flutter/generated_plugin_registrant.h' -text
+'linux/flutter/generated_plugins.cmake' -text
+'macos/Flutter/GeneratedPluginRegistrant.swift' -text
+'pubspec.lock' -text
+'windows/flutter/generated_plugin_registrant.cc' -text
+'windows/flutter/generated_plugin_registrant.h' -text
+'windows/flutter/generated_plugins.cmake' -text

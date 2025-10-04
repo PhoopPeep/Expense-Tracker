@@ -1,0 +1,31 @@
+# Expense Tracker App
+# แอปพลิเคชันสำหรับติดตามรายรับรายจ่ายพร้อมกราฟและข้อมูลจำลอง
+name: expense_tracker
+description: "A Flutter expense tracking app with charts and category breakdown."
+publish_to: 'none' # ไม่เผยแพร่ใน pub.dev
+
+version: 1.0.0+1 # เวอร์ชันของแอป
+
+environment:
+  sdk: ^3.8.1 # ต้องการ Dart SDK 3.8.1 ขึ้นไป
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Charts - Library สำหรับสร้างกราฟ
+  fl_chart: ^0.66.2
+  
+  # Date and time - Library สำหรับจัดการวันที่และตัวเลข
+  intl: ^0.19.0
+  
+  # UI components - ไอคอนสำหรับ iOS
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0 # Tool สำหรับตรวจสอบ code quality
+
+flutter:
+  uses-material-design: true # ใช้ Material Design
