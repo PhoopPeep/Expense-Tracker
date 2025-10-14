@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../viewmodels/expense_viewmodel.dart';
 import '../widgets/daily_chart_widget.dart';
+import '../widgets/pie_chart_widget.dart';
 import '../widgets/category_list_widget.dart';
 import '../widgets/loading_widget.dart';
 import '../widgets/error_widget.dart' as custom;
@@ -74,6 +75,8 @@ class _ExpenseHomeViewState extends State<ExpenseHomeView> {
       child: Column(
         children: [
           DailyChartWidget(dailySummaries: _viewModel.dailySummaries),
+          
+          // PieChartWidget(categorySummaries: _viewModel.categorySummaries),
           
           CategoryListWidget(categorySummaries: _viewModel.categorySummaries),
         ],
