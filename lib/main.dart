@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'views/expense_home_view.dart';
 
-/// เริ่มต้นแอปพลิเคชันและเรียก ExpenseTrackerApp
 void main() {
   runApp(const ExpenseTrackerApp());
 }
 
-/// ExpenseTrackerApp - Widget หลักของแอปพลิเคชัน
-/// กำหนด Theme, Title และ Home Page ของแอป
 class ExpenseTrackerApp extends StatelessWidget {
   const ExpenseTrackerApp({Key? key}) : super(key: key);
 
@@ -16,21 +13,21 @@ class ExpenseTrackerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Expense Tracker',
       theme: ThemeData(
-        primarySwatch: Colors.blue,        // สีหลักของแอป
-        useMaterial3: true,                // ใช้ Material Design 3
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
         appBarTheme: const AppBarTheme(
-          centerTitle: true,               // จัดตำแหน่ง title ตรงกลาง
-          elevation: 0,                    // ไม่มีเงา
+          centerTitle: true,
+          elevation: 0,
         ),
         cardTheme: CardThemeData(
-          elevation: 4,                    // เงาของ Card
+          elevation: 4,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12), // มุมโค้งของ Card
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
       ),
-      home: const ExpenseHomeView(), // หน้าหลักของแอป (MVVM)
-      debugShowCheckedModeBanner: false,   // ซ่อน debug banner
+      home: const ExpenseHomeView(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }

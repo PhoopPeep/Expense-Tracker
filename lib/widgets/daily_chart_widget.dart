@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../models/expense_model.dart';
 
-/// DailyChartWidget - Widget สำหรับแสดงกราฟรายรับรายจ่ายรายวัน
-/// ใช้ fl_chart library ในการสร้าง Bar Chart
 class DailyChartWidget extends StatefulWidget {
-  final List<DailySummary> dailySummaries; // ข้อมูลสรุปรายรับรายจ่ายรายวัน
+  final List<DailySummary> dailySummaries;
 
   const DailyChartWidget({
     Key? key,
@@ -16,31 +14,27 @@ class DailyChartWidget extends StatefulWidget {
   State<DailyChartWidget> createState() => _DailyChartWidgetState();
 }
 
-/// State class สำหรับ DailyChartWidget
-/// จัดการการสร้าง Bar Chart และ Animation
 class _DailyChartWidgetState extends State<DailyChartWidget>
     with TickerProviderStateMixin {
-  late AnimationController _animationController; // ควบคุม Animation
-  late Animation<double> _animation; // Animation สำหรับกราฟ
+  late AnimationController _animationController;
+  late Animation<double> _animation;
 
   @override
   void initState() {
     super.initState();
-    // ตั้งค่า Animation Controller
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 2000), // ระยะเวลา 2 วินาที
+      duration: const Duration(milliseconds: 2000),
       vsync: this,
     );
-    // ตั้งค่า Animation curve
     _animation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeOutCubic),
     );
-    _animationController.forward(); // เริ่ม Animation
+    _animationController.forward();
   }
 
   @override
   void dispose() {
-    _animationController.dispose(); // ล้าง Animation Controller
+    _animationController.dispose();
     super.dispose();
   }
 
@@ -181,7 +175,6 @@ class _DailyChartWidgetState extends State<DailyChartWidget>
                         return BarChartGroupData(
                           x: index,
                           barRods: [
-                            // Income bar
                             BarChartRodData(
                               toY: summary.totalIncome * _animation.value,
                               color: Colors.green,
@@ -191,7 +184,6 @@ class _DailyChartWidgetState extends State<DailyChartWidget>
                                 topRight: Radius.circular(4),
                               ),
                             ),
-                            // Expense bar
                             BarChartRodData(
                               toY: summary.totalExpense * _animation.value,
                               color: Colors.red,

@@ -12,7 +12,6 @@ class ExpenseHomeView extends StatefulWidget {
   State<ExpenseHomeView> createState() => _ExpenseHomeViewState();
 }
 
-/// จัดการ UI และเชื่อมต่อกับ ViewModel
 class _ExpenseHomeViewState extends State<ExpenseHomeView> {
   late ExpenseViewModel _viewModel;
 
@@ -29,7 +28,6 @@ class _ExpenseHomeViewState extends State<ExpenseHomeView> {
     super.dispose();
   }
 
-  /// โหลดข้อมูลเมื่อเริ่มต้น
   Future<void> _loadData() async {
     await _viewModel.loadData();
   }
@@ -43,7 +41,6 @@ class _ExpenseHomeViewState extends State<ExpenseHomeView> {
     );
   }
 
-  /// สร้าง AppBar
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       title: const Text('Expense Tracker'),
@@ -53,42 +50,34 @@ class _ExpenseHomeViewState extends State<ExpenseHomeView> {
     );
   }
 
-  /// สร้างเนื้อหาหลัก
   Widget _buildBody() {
     return ListenableBuilder(
       listenable: _viewModel,
       builder: (context, child) {
-        // แสดง loading
         if (_viewModel.isLoading && !_viewModel.hasData) {
           return const LoadingWidget();
         }
         
-         // แสดง error
          if (_viewModel.hasError) {
            return custom.ErrorWidget(
              message: _viewModel.error!,
            );
          }
         
-        // แสดงข้อมูล
         return _buildMainContent();
       },
     );
   }
 
-  /// สร้างเนื้อหาหลัก
   Widget _buildMainContent() {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // กราฟรายรับรายจ่ายรายวัน
           DailyChartWidget(dailySummaries: _viewModel.dailySummaries),
           
-          // รายการตามหมวดหมู่
           CategoryListWidget(categorySummaries: _viewModel.categorySummaries),
         ],
       ),
     );
   }
-
 }

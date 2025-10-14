@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/expense_model.dart';
 
-/// CategoryListWidget - Widget สำหรับแสดงรายการรายจ่ายตามหมวดหมู่
-/// แสดงข้อมูลสรุปของแต่ละหมวดหมู่พร้อมไอคอนและสี
 class CategoryListWidget extends StatelessWidget {
-  final List<CategorySummary> categorySummaries; // ข้อมูลสรุปรายจ่ายตามหมวดหมู่
+  final List<CategorySummary> categorySummaries;
 
   const CategoryListWidget({
     Key? key,
@@ -14,14 +12,13 @@ class CategoryListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 4, // เงาของ Card
-      margin: const EdgeInsets.all(16), // ระยะห่างรอบๆ Card
+      elevation: 4, 
+      margin: const EdgeInsets.all(16),
       child: Padding(
-        padding: const EdgeInsets.all(16), // ระยะห่างภายใน Card
+        padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // จัดตำแหน่งชิดซ้าย
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // หัวข้อและจำนวนหมวดหมู่
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -31,12 +28,11 @@ class CategoryListWidget extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                // แสดงจำนวนหมวดหมู่
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.purple.withOpacity(0.1), // สีพื้นหลัง
-                    borderRadius: BorderRadius.circular(20), // มุมโค้ง
+                    color: Colors.purple.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     '${categorySummaries.length} Categories',
@@ -49,32 +45,28 @@ class CategoryListWidget extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 20), // ระยะห่าง
-            // สร้างรายการหมวดหมู่
+            const SizedBox(height: 20),
             ...categorySummaries.map((category) => _buildCategoryItem(category)).toList(),
-            const SizedBox(height: 16), // ระยะห่าง
-            _buildTotalExpense(), // แสดงยอดรวม
+            const SizedBox(height: 16),
+            _buildTotalExpense(),
           ],
         ),
       ),
     );
   }
 
-  /// สร้างรายการหมวดหมู่แต่ละรายการ
-  /// แสดงไอคอน, ชื่อ, จำนวนรายการ, ยอดเงิน และเปอร์เซ็นต์
   Widget _buildCategoryItem(CategorySummary category) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 16), // ระยะห่างด้านล่าง
+      margin: const EdgeInsets.only(bottom: 16),
       child: Column(
         children: [
           Row(
             children: [
-              // ไอคอนหมวดหมู่
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: category.categoryColor.withOpacity(0.1), // สีพื้นหลังไอคอน
-                  borderRadius: BorderRadius.circular(8), // มุมโค้ง
+                  color: category.categoryColor.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   category.categoryIcon,
@@ -82,21 +74,20 @@ class CategoryListWidget extends StatelessWidget {
                   size: 20,
                 ),
               ),
-              const SizedBox(width: 12), // ระยะห่าง
-              // ข้อมูลหมวดหมู่
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      category.categoryName, // ชื่อหมวดหมู่
+                      category.categoryName,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
-                      '${category.transactionCount} transactions', // จำนวนรายการ
+                      '${category.transactionCount} transactions',
                       style: const TextStyle(
                         fontSize: 12,
                         color: Colors.grey,
@@ -105,12 +96,11 @@ class CategoryListWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              // ยอดเงินและเปอร์เซ็นต์
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    '฿${category.totalAmount.toStringAsFixed(0)}', // ยอดเงิน
+                    '฿${category.totalAmount.toStringAsFixed(0)}',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -118,7 +108,7 @@ class CategoryListWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${category.percentage.toStringAsFixed(1)}%', // เปอร์เซ็นต์
+                    '${category.percentage.toStringAsFixed(1)}%',
                     style: TextStyle(
                       fontSize: 12,
                       color: category.categoryColor,
@@ -129,15 +119,14 @@ class CategoryListWidget extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8), // ระยะห่าง
-          // แถบความคืบหน้าแสดงเปอร์เซ็นต์
+          const SizedBox(height: 8),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4), // มุมโค้ง
+            borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              value: category.percentage / 100, // ค่าความคืบหน้า
-              backgroundColor: Colors.grey[200], // สีพื้นหลัง
-              valueColor: AlwaysStoppedAnimation<Color>(category.categoryColor), // สีแถบ
-              minHeight: 6, // ความสูงขั้นต่ำ
+              value: category.percentage / 100,
+              backgroundColor: Colors.grey[200],
+              valueColor: AlwaysStoppedAnimation<Color>(category.categoryColor),
+              minHeight: 6,
             ),
           ),
         ],
@@ -145,21 +134,19 @@ class CategoryListWidget extends StatelessWidget {
     );
   }
 
-  /// สร้างส่วนแสดงยอดรวมรายจ่าย
-  /// คิดยอดรวมจากทุกหมวดหมู่
   Widget _buildTotalExpense() {
     final totalExpense = categorySummaries.fold(0.0, (sum, category) => sum + category.totalAmount);
     
     return Container(
-      padding: const EdgeInsets.all(16), // ระยะห่างภายใน
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: LinearGradient( // ไล่สีพื้นหลัง
+        gradient: LinearGradient(
           colors: [Colors.purple[50]!, Colors.blue[50]!],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(12), // มุมโค้ง
-        border: Border.all(color: Colors.purple.withOpacity(0.2)), // ขอบ
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.purple.withOpacity(0.2)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -168,7 +155,7 @@ class CategoryListWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Total Expense', // ข้อความยอดรวม
+                'Total Expense',
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.grey,
@@ -177,7 +164,7 @@ class CategoryListWidget extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '฿${totalExpense.toStringAsFixed(0)}', // ยอดรวม
+                '฿${totalExpense.toStringAsFixed(0)}',
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -186,12 +173,11 @@ class CategoryListWidget extends StatelessWidget {
               ),
             ],
           ),
-          // ไอคอนกระเป๋าเงิน
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.purple.withOpacity(0.1), // สีพื้นหลังไอคอน
-              borderRadius: BorderRadius.circular(8), // มุมโค้ง
+              color: Colors.purple.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(
               Icons.account_balance_wallet,

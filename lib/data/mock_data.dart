@@ -1,11 +1,6 @@
 import '../models/expense_model.dart';
 
-/// MockData
-/// ข้อมูลรายจ่ายและรายรับ 7 วัน พร้อมหมวดหมู่
 class MockDataService {
-  // ==================== ข้อมูลรายจ่าย 7 วัน ====================
-  // ข้อมูลรายจ่ายแบ่งตามวัน
-  // แต่ละรายการมี: title(ชื่อ), amount(จำนวนเงิน), category(หมวดหมู่), day(วันที่)
   static final List<Map<String, dynamic>> _expenseData = [
     // Day 1 (6 days ago)
     {'title': 'Restaurant', 'amount': 450.0, 'category': 'food', 'day': 6},
@@ -46,9 +41,6 @@ class MockDataService {
     {'title': 'BTS', 'amount': 60.0, 'category': 'transport', 'day': 0},
   ];
 
-  // ==================== ข้อมูลรายรับ 7 วัน ====================
-  // ข้อมูลรายรับแบ่งตามวัน
-  // แต่ละรายการมี: title(ชื่อ), amount(จำนวนเงิน), day(วันที่)
   static final List<Map<String, dynamic>> _incomeData = [
     {'title': 'Salary', 'amount': 4000.0, 'day': 6},
     {'title': 'Freelance', 'amount': 2000.0, 'day': 5},
@@ -58,10 +50,6 @@ class MockDataService {
     {'title': 'Bonus', 'amount': 1500.0, 'day': 0},
   ];
 
-  // ==================== ฟังก์ชันแปลงข้อมูล ====================
-  
-  /// แปลงข้อมูลรายจ่ายจาก Array เป็น List<Expense>
-  /// คำนวณวันที่จริงจาก day offset และสร้าง Expense objects
   static List<Expense> getMockExpenses() {
     final now = DateTime.now();
     return _expenseData.map((data) {
@@ -77,8 +65,6 @@ class MockDataService {
     }).toList();
   }
 
-  /// แปลงข้อมูลรายรับจาก Array เป็น List<Income>
-  /// คำนวณวันที่จริงจาก day offset และสร้าง Income objects
   static List<Income> getMockIncomes() {
     final now = DateTime.now();
     return _incomeData.map((data) {
@@ -93,8 +79,6 @@ class MockDataService {
     }).toList();
   }
 
-  /// แปลง String เป็น ExpenseCategory enum
-  /// ใช้สำหรับแปลงข้อมูลจาก Array เป็น enum ที่ถูกต้อง
   static ExpenseCategory _getCategoryFromString(String category) {
     switch (category) {
       case 'food':
@@ -112,33 +96,26 @@ class MockDataService {
     }
   }
 
-  // ==================== ฟังก์ชันสรุปข้อมูล ====================
   
-  /// สร้างสรุปรายรับรายจ่ายรายวัน
-  /// รวมข้อมูลรายรับและรายจ่ายของแต่ละวัน และคำนวณยอดคงเหลือ
   static List<DailySummary> getDailySummaries() {
     final expenses = getMockExpenses();
     final incomes = getMockIncomes();
     final now = DateTime.now();
     final summaries = <DailySummary>[];
     
-    // วนลูป 7 วัน (จาก 6 วันที่แล้ว ถึงวันนี้)
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final dayStart = DateTime(date.year, date.month, date.day);
       final dayEnd = dayStart.add(Duration(days: 1));
       
-      // กรองรายจ่ายและรายรับของวันนั้นๆ
       final dayExpenses = expenses.where((expense) =>
           expense.date.isAfter(dayStart) && expense.date.isBefore(dayEnd)).toList();
       final dayIncomes = incomes.where((income) =>
           income.date.isAfter(dayStart) && income.date.isBefore(dayEnd)).toList();
       
-      // คำนวณยอดรวมรายจ่ายและรายรับของวันนั้น
       final totalExpense = dayExpenses.fold(0.0, (sum, expense) => sum + expense.amount);
       final totalIncome = dayIncomes.fold(0.0, (sum, income) => sum + income.amount);
       
-      // สร้างสรุปข้อมูลรายวัน
       summaries.add(DailySummary(
         date: date,
         totalIncome: totalIncome,
@@ -149,23 +126,18 @@ class MockDataService {
     return summaries;
   }
 
-  /// สร้างสรุปรายจ่ายตามหมวดหมู่
-  /// คำนวณยอดรวม จำนวนรายการ และเปอร์เซ็นต์ของแต่ละหมวดหมู่
   static List<CategorySummary> getCategorySummaries() {
     final expenses = getMockExpenses();
     final totalExpense = expenses.fold(0.0, (sum, expense) => sum + expense.amount);
     
-    // สร้าง Map เพื่อเก็บยอดรวมและจำนวนรายการของแต่ละหมวดหมู่
     final categoryTotals = <ExpenseCategory, double>{};
     final categoryCounts = <ExpenseCategory, int>{};
     
-    // วนลูปผ่านรายจ่ายทั้งหมดเพื่อจัดกลุ่มตามหมวดหมู่
     for (final expense in expenses) {
       categoryTotals[expense.category] = (categoryTotals[expense.category] ?? 0) + expense.amount;
       categoryCounts[expense.category] = (categoryCounts[expense.category] ?? 0) + 1;
     }
     
-    // แปลงข้อมูลเป็น CategorySummary และเรียงลำดับตามยอดเงิน (มากไปน้อย)
     return categoryTotals.entries.map((entry) {
       final category = entry.key;
       final amount = entry.value;

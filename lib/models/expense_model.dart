@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// ExpenseCategory - หมวดหมู่ของรายจ่าย 5 หมวดหมู่
 enum ExpenseCategory {
-  food,           // อาหารและเครื่องดื่ม
-  transport,      // การเดินทาง
-  entertainment,  // ความบันเทิง
-  shopping,       // การช้อปปิ้ง
-  others,         // อื่นๆ
+  food,           
+  transport,     
+  entertainment, 
+  shopping,      
+  others,        
 }
 
-/// Expense - Model สำหรับรายจ่าย
-/// เก็บข้อมูลรายจ่ายแต่ละรายการ
 class Expense {
-  final String id;                    // รหัสรายจ่าย
-  final String title;                 // ชื่อรายการ
-  final double amount;                // จำนวนเงิน
-  final ExpenseCategory category;     // หมวดหมู่
-  final DateTime date;                // วันที่
-  final String? description;          // คำอธิบาย (ไม่บังคับ)
+  final String id;                   
+  final String title;                 
+  final double amount;                
+  final ExpenseCategory category;     
+  final DateTime date;                
+  final String? description;          
 
   Expense({
     required this.id,
@@ -28,7 +25,6 @@ class Expense {
     this.description,
   });
 
-  /// สร้าง Expense จาก JSON
   factory Expense.fromJson(Map<String, dynamic> json) {
     return Expense(
       id: json['id'] as String,
@@ -43,7 +39,6 @@ class Expense {
     );
   }
 
-  /// แปลง Expense เป็น JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -55,7 +50,6 @@ class Expense {
     };
   }
 
-  /// สร้างสำเนาของ Expense โดยแก้ไขบางฟิลด์
   Expense copyWith({
     String? id,
     String? title,
@@ -74,7 +68,6 @@ class Expense {
     );
   }
 
-  /// เปรียบเทียบ Expense
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
@@ -102,25 +95,21 @@ class Expense {
     return 'Expense(id: $id, title: $title, amount: $amount, category: $category, date: $date, description: $description)';
   }
 
-  /// สีของหมวดหมู่สำหรับแสดงผล
-  /// แต่ละหมวดหมู่มีสีประจำ
   Color get categoryColor {
     switch (category) {
       case ExpenseCategory.food:
-        return Colors.orange;      // สีส้มสำหรับอาหาร
+        return Colors.orange;      
       case ExpenseCategory.transport:
-        return Colors.blue;        // สีน้ำเงินสำหรับการเดินทาง
+        return Colors.blue;        
       case ExpenseCategory.entertainment:
-        return Colors.purple;      // สีม่วงสำหรับความบันเทิง
+        return Colors.purple;      
       case ExpenseCategory.shopping:
-        return Colors.pink;        // สีชมพูสำหรับการช้อปปิ้ง
+        return Colors.pink;        
       case ExpenseCategory.others:
-        return Colors.grey;        // สีเทาสำหรับอื่นๆ
+        return Colors.grey;        
     }
   }
 
-  /// ชื่อหมวดหมู่เป็นภาษาอังกฤษ
-  /// ใช้สำหรับแสดงผลใน UI
   String get categoryName {
     switch (category) {
       case ExpenseCategory.food:
@@ -136,32 +125,28 @@ class Expense {
     }
   }
 
-  /// ไอคอนของหมวดหมู่สำหรับแสดงผล
-  /// แต่ละหมวดหมู่มีไอคอนประจำ
   IconData get categoryIcon {
     switch (category) {
       case ExpenseCategory.food:
-        return Icons.restaurant;        // ไอคอนร้านอาหาร
+        return Icons.restaurant;        
       case ExpenseCategory.transport:
-        return Icons.directions_car;    // ไอคอนรถยนต์
+        return Icons.directions_car;    
       case ExpenseCategory.entertainment:
-        return Icons.movie;             // ไอคอนภาพยนตร์
+        return Icons.movie;            
       case ExpenseCategory.shopping:
-        return Icons.shopping_bag;      // ไอคอนถุงช้อปปิ้ง
+        return Icons.shopping_bag;     
       case ExpenseCategory.others:
-        return Icons.category;          // ไอคอนหมวดหมู่
+        return Icons.category;         
     }
   }
 }
 
-/// Income - Model สำหรับรายรับ
-/// เก็บข้อมูลรายรับแต่ละรายการ
 class Income {
-  final String id;                    // รหัสรายรับ
-  final String title;                 // ชื่อรายการ
-  final double amount;                // จำนวนเงิน
-  final DateTime date;                // วันที่
-  final String? description;          // คำอธิบาย (ไม่บังคับ)
+  final String id;                   
+  final String title;                
+  final double amount;               
+  final DateTime date;               
+  final String? description;         
 
   Income({
     required this.id,
@@ -171,7 +156,6 @@ class Income {
     this.description,
   });
 
-  /// สร้าง Income จาก JSON
   factory Income.fromJson(Map<String, dynamic> json) {
     return Income(
       id: json['id'] as String,
@@ -182,7 +166,6 @@ class Income {
     );
   }
 
-  /// แปลง Income เป็น JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -193,7 +176,6 @@ class Income {
     };
   }
 
-  /// สร้างสำเนาของ Income โดยแก้ไขบางฟิลด์
   Income copyWith({
     String? id,
     String? title,
@@ -210,7 +192,6 @@ class Income {
     );
   }
 
-  /// เปรียบเทียบ Income
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
@@ -237,21 +218,18 @@ class Income {
   }
 }
 
-/// DailySummary - Model สำหรับสรุปรายรับรายจ่ายรายวัน
-/// เก็บข้อมูลสรุปของแต่ละวัน
 class DailySummary {
-  final DateTime date;                // วันที่
-  final double totalIncome;          // ยอดรวมรายรับ
-  final double totalExpense;         // ยอดรวมรายจ่าย
-  final double balance;              // ยอดคงเหลือ (คำนวณอัตโนมัติ)
+  final DateTime date;               
+  final double totalIncome;          
+  final double totalExpense;         
+  final double balance;             
 
   DailySummary({
     required this.date,
     required this.totalIncome,
     required this.totalExpense,
-  }) : balance = totalIncome - totalExpense; // คำนวณยอดคงเหลือ
+  }) : balance = totalIncome - totalExpense; 
 
-  /// สร้าง DailySummary จาก JSON
   factory DailySummary.fromJson(Map<String, dynamic> json) {
     return DailySummary(
       date: DateTime.parse(json['date'] as String),
@@ -260,7 +238,6 @@ class DailySummary {
     );
   }
 
-  /// แปลง DailySummary เป็น JSON
   Map<String, dynamic> toJson() {
     return {
       'date': date.toIso8601String(),
@@ -270,7 +247,6 @@ class DailySummary {
     };
   }
 
-  /// สร้างสำเนาของ DailySummary โดยแก้ไขบางฟิลด์
   DailySummary copyWith({
     DateTime? date,
     double? totalIncome,
@@ -283,7 +259,6 @@ class DailySummary {
     );
   }
 
-  /// เปรียบเทียบ DailySummary
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
@@ -303,43 +278,37 @@ class DailySummary {
     return 'DailySummary(date: $date, totalIncome: $totalIncome, totalExpense: $totalExpense, balance: $balance)';
   }
 
-  /// วันที่ในรูปแบบ DD/MM
-  /// ใช้สำหรับแสดงผลในกราฟ
   String get formattedDate {
     return '${date.day}/${date.month}';
   }
 
-  /// ชื่อวันในสัปดาห์
-  /// ใช้สำหรับแสดงผลในกราฟ
   String get dayName {
     switch (date.weekday) {
       case 1:
-        return 'Mon';    // จันทร์
+        return 'Mon';    
       case 2:
-        return 'Tue';    // อังคาร
+        return 'Tue';    
       case 3:
-        return 'Wed';    // พุธ
+        return 'Wed';    
       case 4:
-        return 'Thu';    // พฤหัสบดี
+        return 'Thu';    
       case 5:
-        return 'Fri';    // ศุกร์
+        return 'Fri';    
       case 6:
-        return 'Sat';    // เสาร์
+        return 'Sat';    
       case 7:
-        return 'Sun';    // อาทิตย์
+        return 'Sun';    
       default:
         return '';
     }
   }
 }
 
-/// CategorySummary - Model สำหรับสรุปรายจ่ายตามหมวดหมู่
-/// เก็บข้อมูลสรุปของแต่ละหมวดหมู่
 class CategorySummary {
-  final ExpenseCategory category;     // หมวดหมู่
-  final double totalAmount;          // ยอดรวม
-  final int transactionCount;        // จำนวนรายการ
-  final double percentage;           // เปอร์เซ็นต์
+  final ExpenseCategory category;    
+  final double totalAmount;         
+  final int transactionCount;       
+  final double percentage;          
 
   CategorySummary({
     required this.category,
@@ -348,7 +317,6 @@ class CategorySummary {
     required this.percentage,
   });
 
-  /// สร้าง CategorySummary จาก JSON
   factory CategorySummary.fromJson(Map<String, dynamic> json) {
     return CategorySummary(
       category: ExpenseCategory.values.firstWhere(
@@ -361,7 +329,6 @@ class CategorySummary {
     );
   }
 
-  /// แปลง CategorySummary เป็น JSON
   Map<String, dynamic> toJson() {
     return {
       'category': category.toString().split('.').last,
@@ -371,7 +338,6 @@ class CategorySummary {
     };
   }
 
-  /// สร้างสำเนาของ CategorySummary โดยแก้ไขบางฟิลด์
   CategorySummary copyWith({
     ExpenseCategory? category,
     double? totalAmount,
@@ -386,7 +352,6 @@ class CategorySummary {
     );
   }
 
-  /// เปรียบเทียบ CategorySummary
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
@@ -410,8 +375,6 @@ class CategorySummary {
     return 'CategorySummary(category: $category, totalAmount: $totalAmount, transactionCount: $transactionCount, percentage: $percentage)';
   }
 
-  /// ชื่อหมวดหมู่เป็นภาษาอังกฤษ
-  /// ใช้สำหรับแสดงผลใน UI
   String get categoryName {
     switch (category) {
       case ExpenseCategory.food:
@@ -427,37 +390,33 @@ class CategorySummary {
     }
   }
 
-  /// สีของหมวดหมู่สำหรับแสดงผล
-  /// แต่ละหมวดหมู่มีสีประจำ
   Color get categoryColor {
     switch (category) {
       case ExpenseCategory.food:
-        return Colors.orange;      // สีส้มสำหรับอาหาร
+        return Colors.orange;      
       case ExpenseCategory.transport:
-        return Colors.blue;        // สีน้ำเงินสำหรับการเดินทาง
+        return Colors.blue;        
       case ExpenseCategory.entertainment:
-        return Colors.purple;      // สีม่วงสำหรับความบันเทิง
+        return Colors.purple;      
       case ExpenseCategory.shopping:
-        return Colors.pink;        // สีชมพูสำหรับการช้อปปิ้ง
+        return Colors.pink;        
       case ExpenseCategory.others:
-        return Colors.grey;        // สีเทาสำหรับอื่นๆ
+        return Colors.grey;        
     }
   }
 
-  /// ไอคอนของหมวดหมู่สำหรับแสดงผล
-  /// แต่ละหมวดหมู่มีไอคอนประจำ
   IconData get categoryIcon {
     switch (category) {
       case ExpenseCategory.food:
-        return Icons.restaurant;        // ไอคอนร้านอาหาร
+        return Icons.restaurant;        
       case ExpenseCategory.transport:
-        return Icons.directions_car;    // ไอคอนรถยนต์
+        return Icons.directions_car;    
       case ExpenseCategory.entertainment:
-        return Icons.movie;             // ไอคอนภาพยนตร์
+        return Icons.movie;            
       case ExpenseCategory.shopping:
-        return Icons.shopping_bag;      // ไอคอนถุงช้อปปิ้ง
+        return Icons.shopping_bag;     
       case ExpenseCategory.others:
-        return Icons.category;          // ไอคอนหมวดหมู่
+        return Icons.category;         
     }
   }
 }

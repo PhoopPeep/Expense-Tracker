@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// LoadingWidget - Widget สำหรับแสดงสถานะการโหลดข้อมูล
-/// ใช้เมื่อกำลังโหลดข้อมูลจาก Service
 class LoadingWidget extends StatelessWidget {
   final String? message;
   final double? size;
@@ -18,7 +16,6 @@ class LoadingWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // วงกลม loading
           SizedBox(
             width: size ?? 50,
             height: size ?? 50,
@@ -28,7 +25,6 @@ class LoadingWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          // ข้อความ loading
           Text(
             message ?? 'Loading data...',
             style: const TextStyle(
@@ -42,8 +38,6 @@ class LoadingWidget extends StatelessWidget {
   }
 }
 
-/// LoadingOverlay - Widget สำหรับแสดง loading overlay
-/// ใช้เมื่อต้องการแสดง loading บนเนื้อหาที่มีอยู่
 class LoadingOverlay extends StatelessWidget {
   final Widget child;
   final bool isLoading;
@@ -91,8 +85,6 @@ class LoadingOverlay extends StatelessWidget {
   }
 }
 
-/// ShimmerLoading - Widget สำหรับแสดง loading effect แบบ shimmer
-/// ใช้เมื่อต้องการแสดง loading 
 class ShimmerLoading extends StatefulWidget {
   final Widget child;
   final bool isLoading;
