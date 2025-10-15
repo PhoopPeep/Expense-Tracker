@@ -1,8 +1,5 @@
 # FL_Chart Usage in Expense Tracker
 
-## What is fl_chart?
-
-`fl_chart` is a Flutter library for creating beautiful, animated, and interactive charts. This app uses **version 0.66.2**.
 
 ---
 ## Installation
@@ -16,6 +13,7 @@ dependencies:
 ```dart
 import 'package:fl_chart/fl_chart.dart';
 ```
+---
 
 ## Charts in This App
 
@@ -169,15 +167,4 @@ PieChartSectionData(
 | **View** | `expense_home_view.dart` | UI coordinator | Passes data to widgets |
 | **Widgets** | `pie_chart_widget.dart`<br>`daily_chart_widget.dart` | Visualization | Rendered charts |
 
----
-
-## Summary
-
-✅ **Pie Chart** visualizes expense distribution by category  
-✅ **Bar Chart** compares daily income vs expenses  
-✅ **Clean architecture** separates data, logic, and UI  
-✅ **Easy to modify** - swap data source without changing charts  
-✅ **Interactive & animated** - smooth UX with touch support
-
-**Result**: Clear financial insights at a glance! 💡📈
-
+----
